@@ -1,0 +1,138 @@
+.carousel-section {
+  padding: 2.5rem 0 3rem;
+}
+
+.carousel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4rem;
+  margin-bottom: 1.8rem;
+}
+
+.carousel-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 4px;
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.carousel-arrow {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.carousel-arrow:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0;
+
+  /* Hide scrollbar */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-item {
+  flex: 0 0 clamp(280px, 24vw, 440px);
+  min-width: 280px;
+}
+
+.carousel-item .card {
+  height: 100%;
+  min-height: clamp(420px, 36vw, 560px);
+  margin: 0;
+}
+
+/* Edge arrow overlay (template style) */
+.carousel-edge-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 54px;
+  height: 54px;
+  background: rgba(10, 10, 10, 0.55);
+  border: none;
+  color: var(--text);
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s ease, background 0.3s ease;
+}
+
+.carousel-container:hover .carousel-edge-arrow {
+  opacity: 1;
+}
+
+.carousel-edge-arrow:hover {
+  background: rgba(10, 10, 10, 0.85);
+  color: var(--orange);
+}
+
+.carousel-edge-arrow.left {
+  left: 0;
+}
+
+.carousel-edge-arrow.right {
+  right: 0;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .carousel-header {
+    padding: 0 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .carousel-item {
+    flex: 0 0 220px;
+    min-width: 220px;
+  }
+
+  .carousel-item .card {
+    min-height: 340px;
+  }
+
+  .carousel-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
